@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://21st.dev/api/mcp",
       "headers": {
-        "x-api-key": "${API_KEY_21ST}"
+        "x-api-key": "21st_sk_17903c342227d62db765526784fe47026c490b7085944d289b5c78cd44ec1717"
       }
     }
   }

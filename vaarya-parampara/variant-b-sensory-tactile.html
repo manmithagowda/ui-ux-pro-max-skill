@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaarya Parampara — Held Close</title>
+<meta name="description" content="Vaarya Parampara: silk sarees kept for the warmth they carry." />
+<link rel="stylesheet" href="./vendor/fonts/fraunces/fonts.css">
+<link rel="stylesheet" href="./vendor/fonts/nunito-sans/fonts.css">
+<style>
+  :root{
+    --ink: #150e0b;
+    --bg: #1b1210;
+    --bg-soft: #241713;
+    --cream: #f4e8da;
+    --cream-dim: #d8c3ae;
+    --clay: #a9927e;
+    --clay-dim: #7d6a5a;
+    --amber: #e3a857;
+    --terracotta: #c97b4a;
+    --glow: rgba(227,168,87,0.22);
+    --hair: rgba(244,232,218,0.12);
+    --serif: 'Fraunces', serif;
+    --sans: 'Nunito Sans', sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; background:var(--bg); }
+  body{
+    background: var(--bg); color: var(--cream);
+    font-family: var(--sans); font-weight:400;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  ::selection{ background: var(--amber); color: var(--ink); }
+  .wrap{ max-width: 1180px; margin:0 auto; padding: 0 6vw; }
+
+  /* glow blobs */
+  .glow{ position:absolute; border-radius:50%; filter: blur(70px); pointer-events:none; z-index:0; }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 1.8rem 6vw;
+    background: linear-gradient(to bottom, rgba(21,14,11,0.75) 0%, rgba(21,14,11,0.4) 65%, transparent 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .nav .mark{ font-family:var(--serif); font-weight:500; font-style:italic; font-size:1.2rem; color:var(--cream); }
+  .nav .links{ display:flex; gap:2.2rem; font-family:var(--sans); font-size:0.82rem; font-weight:600; letter-spacing:0.02em; color: var(--cream-dim); }
+  .nav .links a{ color:inherit; text-decoration:none; opacity:0.85; transition:opacity .3s, color .3s; }
+  .nav .links a:hover{ opacity:1; color: var(--amber); }
+  @media (max-width:640px){ .nav .links{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; height:100svh; width:100%; overflow:hidden;
+    background: radial-gradient(120% 100% at 50% 30%, #2c1c15 0%, #170f0c 75%);
+  }
+  .hero-canvas-wrap{ position:absolute; inset:0; }
+  #silk-back{ position:absolute; inset:-4%; width:108%; height:108%; filter: blur(16px); opacity:0.75; }
+  #silk-front{ position:absolute; inset:0; width:100%; height:100%; }
+  .hero-glowfill{
+    position:absolute; inset:0;
+    background: radial-gradient(50% 45% at 50% 45%, rgba(227,168,87,0.14), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-vignette{
+    position:absolute; inset:0;
+    background: radial-gradient(65% 60% at 50% 48%, rgba(0,0,0,0) 0%, rgba(21,14,11,0.5) 68%, rgba(21,14,11,0.97) 100%);
+    pointer-events:none;
+  }
+  .hero-content{
+    position:relative; z-index:5; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding: 0 6vw;
+  }
+  .hero-eyebrow{
+    font-family:var(--sans); font-size:0.82rem; font-weight:700; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--terracotta); margin-bottom:1.4rem; opacity:0;
+  }
+  .hero h1{
+    font-family:var(--serif); font-optical-sizing:auto; font-weight:480;
+    font-size: clamp(3.4rem, 11vw, 8.6rem); line-height:0.96; letter-spacing:-0.01em;
+    color: var(--cream); text-shadow: 0 0 80px rgba(227,168,87,0.15); opacity:0;
+  }
+  .hero-tagline{
+    margin-top:1.8rem; max-width:30em; font-family:var(--serif); font-style:italic; font-weight:400;
+    font-size: clamp(1.1rem, 2.1vw, 1.5rem); color: var(--cream-dim); line-height:1.55; opacity:0;
+  }
+  .hero-scroll{
+    position:absolute; bottom:2.4rem; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:0.6rem; z-index:5; opacity:0;
+  }
+  .hero-scroll .dot{ width:7px; height:7px; border-radius:50%; background: var(--amber); animation: floaty 2.2s ease-in-out infinite; }
+  .hero-scroll span{ font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.16em; color: var(--clay); text-transform:uppercase; }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0); opacity:0.5; } 50%{ transform:translateY(8px); opacity:1; } }
+
+  section{ position:relative; }
+  .section-pad{ padding: clamp(5.5rem, 13vh, 9rem) 0; }
+  .eyebrow-row{ display:flex; align-items:center; gap:0.9rem; margin-bottom:2rem; justify-content:center; }
+  .eyebrow-row .dash{ width:2.2rem; height:2px; border-radius:2px; background: var(--terracotta); }
+  .eyebrow-row .label{ font-family:var(--sans); font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color: var(--clay); }
+
+  /* ---------- Intro ---------- */
+  .intro{ text-align:center; }
+  .intro-inner{ max-width:760px; margin:0 auto; position:relative; z-index:1; }
+  .intro h2{
+    font-family:var(--serif); font-weight:460; font-style:italic; font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+    color:var(--cream); line-height:1.2;
+  }
+  .intro p{ margin-top:1.6rem; font-size:1.12rem; line-height:1.9; color: var(--cream-dim); }
+  .intro p + p{ margin-top:1.2rem; }
+
+  /* ---------- Pieces ---------- */
+  .pieces-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 2.4rem; position:relative; z-index:1;
+  }
+  .piece-card{
+    background: var(--bg-soft); border-radius: 28px; overflow:hidden;
+    border: 1px solid rgba(244,232,218,0.07);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .piece-card:hover{ transform: translateY(-6px); }
+  .piece-card .swatch{
+    height: 220px; position:relative;
+    background: radial-gradient(120% 140% at 20% 0%, var(--sw1), var(--sw2) 70%);
+  }
+  .piece-card .swatch::after{
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(60% 50% at 75% 15%, rgba(255,255,255,0.18), transparent 60%);
+    mix-blend-mode: soft-light;
+  }
+  .piece-card .body{ padding: 1.7rem 1.9rem 2rem; }
+  .piece-card .no{ font-family:var(--sans); font-size:0.7rem; font-weight:700; letter-spacing:0.14em; color:var(--terracotta); text-transform:uppercase; }
+  .piece-card h3{ margin-top:0.5rem; font-family:var(--serif); font-weight:480; font-style:italic; font-size:1.5rem; color:var(--cream); }
+  .piece-card p{ margin-top:0.6rem; color:var(--clay); font-size:0.96rem; line-height:1.65; }
+  @media (max-width:820px){ .pieces-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Craft ---------- */
+  .craft{ background: var(--bg-soft); }
+  .craft-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:6vw; align-items:center; position:relative; z-index:1; }
+  .craft-figure{
+    position:relative; aspect-ratio: 4/5; border-radius: 32px; overflow:hidden;
+    background:
+      radial-gradient(90% 70% at 30% 20%, rgba(227,168,87,0.25), transparent 60%),
+      radial-gradient(70% 60% at 80% 90%, rgba(201,123,74,0.28), transparent 60%),
+      linear-gradient(160deg, #2c1c15, #150e0b);
+  }
+  .craft-figure::after{
+    content:''; position:absolute; inset:0;
+    background: repeating-linear-gradient(115deg, rgba(244,232,218,0.05) 0 3px, transparent 3px 10px);
+  }
+  .craft-figure .cap{
+    position:absolute; left:1.4rem; bottom:1.4rem; font-family:var(--sans);
+    font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color: var(--cream-dim);
+  }
+  .craft h2{ font-family:var(--serif); font-weight:480; font-style:italic; font-size: clamp(2rem, 3.6vw, 2.7rem); color: var(--cream); }
+  .craft p{ margin-top:1.3rem; color: var(--clay); line-height:1.9; font-size:1.05rem; }
+  .craft p + p{ margin-top:1.1rem; }
+  @media (max-width:860px){ .craft-grid{ grid-template-columns:1fr; gap:2.4rem; } .craft-figure{ order:-1; } }
+
+  /* ---------- Waitlist ---------- */
+  .waitlist{ text-align:center; position:relative; }
+  .waitlist-inner{ max-width:620px; margin:0 auto; position:relative; z-index:1; }
+  .waitlist h2{ font-family:var(--serif); font-weight:480; font-style:italic; font-size: clamp(2.1rem, 4.2vw, 3rem); color: var(--cream); }
+  .waitlist p{ margin-top:1.2rem; color: var(--clay); font-size:1.06rem; line-height:1.8; }
+  .waitlist-form{
+    margin-top: 2.4rem; display:flex; gap:0.7rem; background: var(--bg-soft);
+    border-radius: 999px; padding: 0.5rem 0.5rem 0.5rem 1.6rem; border:1px solid rgba(244,232,218,0.08);
+  }
+  .waitlist-form input{
+    flex:1; background:transparent; border:none; outline:none; color: var(--cream);
+    font-family: var(--sans); font-size:1rem; padding: 0.7rem 0;
+  }
+  .waitlist-form input::placeholder{ color: var(--clay-dim); }
+  .waitlist-form button{
+    background: linear-gradient(135deg, var(--amber), var(--terracotta)); border:none; color: var(--ink);
+    font-family: var(--sans); font-weight:700; font-size:0.86rem; border-radius:999px;
+    padding: 0.9rem 1.6rem; cursor:pointer; transition: filter .3s, transform .3s; white-space:nowrap;
+  }
+  .waitlist-form button:hover{ filter: brightness(1.08); transform: translateY(-1px); }
+  .waitlist-note{ margin-top:1.3rem; font-family:var(--sans); font-size:0.78rem; color: var(--clay-dim); }
+  .waitlist-success{ display:none; margin-top:2.4rem; font-family:var(--serif); font-style:italic; color: var(--amber); font-size:1.25rem; }
+  @media (max-width:560px){ .waitlist-form{ flex-direction:column; border-radius:22px; padding:1rem; } .waitlist-form button{ width:100%; } }
+
+  /* ---------- Footer ---------- */
+  footer{ padding: 3.2rem 0 2.8rem; border-top: 1px solid var(--hair); }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.4rem; }
+  .footer-mark{ font-family: var(--serif); font-style:italic; font-size:1.15rem; color: var(--cream); }
+  .footer-note{ font-family: var(--sans); font-size:0.78rem; color: var(--clay-dim); }
+  .footer-links{ display:flex; gap:1.6rem; font-family:var(--sans); font-size:0.8rem; font-weight:600; }
+  .footer-links a{ color: var(--clay); text-decoration:none; }
+  .footer-links a:hover{ color: var(--amber); }
+
+  .reveal{ opacity:0; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="mark">Vaarya Parampara</div>
+  <div class="links">
+    <a href="#pieces">Pieces</a>
+    <a href="#craft">Craft</a>
+    <a href="#waitlist">Join</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-canvas-wrap">
+    <canvas id="silk-back"></canvas>
+    <canvas id="silk-front"></canvas>
+  </div>
+  <div class="hero-glowfill"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Kanjivaram Silk, Held Close</div>
+    <h1>Vaarya<br/>Parampara</h1>
+    <p class="hero-tagline">Silk that keeps the warmth of every hand it has passed through.</p>
+  </div>
+  <div class="hero-scroll"><div class="dot"></div><span>Scroll</span></div>
+</section>
+
+<section class="intro section-pad" id="intro">
+  <div class="glow" style="width:420px; height:420px; background: var(--glow); top:-10%; left:-8%;"></div>
+  <div class="wrap intro-inner">
+    <div class="eyebrow-row reveal"><span class="dash"></span><span class="label">On Curation</span><span class="dash"></span></div>
+    <h2 class="reveal">Some sarees are bought. Others are found.</h2>
+    <p class="reveal">The way you find a softness you did not know you were missing. We keep only the second kind — pieces that arrive with their own warmth already in them, and need nothing added.</p>
+    <p class="reveal">Nothing here is made twice, and nothing is rushed toward you. We would rather keep one piece well than a hundred in passing.</p>
+  </div>
+</section>
+
+<section class="pieces section-pad" id="pieces">
+  <div class="glow" style="width:520px; height:520px; background: rgba(201,123,74,0.16); bottom:-15%; right:-10%;"></div>
+  <div class="wrap">
+    <div class="eyebrow-row reveal"><span class="dash"></span><span class="label">Pieces, Kept</span><span class="dash"></span></div>
+    <div class="pieces-grid">
+
+      <div class="piece-card reveal" style="--sw1:#7a3326; --sw2:#2c120c;">
+        <div class="swatch"></div>
+        <div class="body">
+          <div class="no">Kept No. 014</div>
+          <h3>Candlelit Vermilion</h3>
+          <p>Thick mulberry silk with a gopuram-motif border, woven to catch low light rather than fight it.</p>
+        </div>
+      </div>
+
+      <div class="piece-card reveal" style="--sw1:#4a3a1c; --sw2:#1a1409;">
+        <div class="swatch"></div>
+        <div class="body">
+          <div class="no">Kept No. 021</div>
+          <h3>Warm Ash, Woven Slow</h3>
+          <p>A muted, smoky gold with a self-tone check body and a soft, unhurried sheen.</p>
+        </div>
+      </div>
+
+      <div class="piece-card reveal" style="--sw1:#6b2f3a; --sw2:#24101a;">
+        <div class="swatch"></div>
+        <div class="body">
+          <div class="no">Kept No. 032</div>
+          <h3>Dusk Rose, Korvai Border</h3>
+          <p>A deep rose ground, hand-joined border in warm zari, made to be worn close to lamplight.</p>
+        </div>
+      </div>
+
+      <div class="piece-card reveal" style="--sw1:#4d2a17; --sw2:#1c0f09;">
+        <div class="swatch"></div>
+        <div class="body">
+          <div class="no">Kept No. 047</div>
+          <h3>Copper Loom, Mango Motif</h3>
+          <p>Traditional mango-bud weave in a deep copper tone, heavy enough to hold its own drape.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="craft section-pad" id="craft">
+  <div class="wrap">
+    <div class="eyebrow-row reveal"><span class="dash"></span><span class="label">On the Weave</span><span class="dash"></span></div>
+    <div class="craft-grid">
+      <div class="craft-figure reveal"><span class="cap">Kanchipuram, Tamil Nadu — by hand</span></div>
+      <div class="reveal">
+        <h2>Made to be touched, not just seen.</h2>
+        <p>Kanjivaram silk is woven thick and heavy, so it holds its shape on the shoulder and carries a quiet weight in the hand. Every border is joined to the body in a technique called korvai — three shuttles, worked by hand, so precise that the seam becomes part of the strength.</p>
+        <p>The warmth in the finished cloth is not a trick of the eye. It comes from real gold-dust thread, real dye, and real hours at the loom — sometimes days, sometimes weeks, passed between more than one pair of hands before it is ever worn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="waitlist section-pad" id="waitlist">
+  <div class="glow" style="width:460px; height:460px; background: var(--glow); top:10%; left:50%; transform:translateX(-50%);"></div>
+  <div class="wrap waitlist-inner">
+    <div class="eyebrow-row reveal"><span class="dash"></span><span class="label">Join the Circle</span><span class="dash"></span></div>
+    <h2 class="reveal">We write to a small circle, and rarely.</h2>
+    <p class="reveal">Leave your email, and we will let you know — gently, and only when it matters — when something new has been kept.</p>
+    <form class="waitlist-form reveal" id="waitlist-form">
+      <input type="email" required placeholder="your email" aria-label="Email address" />
+      <button type="submit">Join the Waitlist</button>
+    </form>
+    <div class="waitlist-note reveal">No noise, no seasons — only warmth, when there is some to share.</div>
+    <div class="waitlist-success" id="waitlist-success">You are part of the circle now. We will write when it is time.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-mark">Vaarya Parampara</div>
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#craft">Craft</a>
+      <a href="#waitlist">Join</a>
+    </div>
+    <div class="footer-note">Kanjivaram Silk, Held Close</div>
+  </div>
+</footer>
+
+<script src="./vendor/gsap/gsap.min.js"></script>
+<script src="./vendor/gsap/ScrollTrigger.min.js"></script>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+gsap.registerPlugin(ScrollTrigger);
+
+document.querySelectorAll('.reveal').forEach((el) => {
+  gsap.set(el, { y: 24 });
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: 1.1, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' }
+  });
+});
+gsap.to('.hero-eyebrow', { opacity: 1, duration: 1.2, delay: 0.25, ease: 'power1.out' });
+gsap.to('.hero h1', { opacity: 1, duration: 1.6, delay: 0.5, ease: 'power2.out' });
+gsap.to('.hero-tagline', { opacity: 1, duration: 1.4, delay: 1.0, ease: 'power2.out' });
+gsap.to('.hero-scroll', { opacity: 1, duration: 1, delay: 1.5 });
+
+/* ---------------- 3D Silk — close, tactile, layered depth of field ---------------- */
+const heroEl = document.getElementById('hero');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = window.innerWidth < 760;
+
+const vertexShader = `
+  uniform float uTime;
+  uniform float uScroll;
+  uniform float uFreq;
+  uniform float uAmp;
+  uniform float uSpeed;
+  varying vec3 vViewPosition;
+  varying float vElevation;
+
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3,289.1)))*43758.5453); }
+  float vnoise(vec2 p){
+    vec2 i = floor(p); vec2 f = fract(p);
+    float a = hash(i), b = hash(i+vec2(1.0,0.0)), c = hash(i+vec2(0.0,1.0)), d = hash(i+vec2(1.0,1.0));
+    vec2 u = f*f*(3.0-2.0*f);
+    return mix(mix(a,b,u.x), mix(c,d,u.x), u.y);
+  }
+
+  void main(){
+    vec3 pos = position;
+    float t = uTime * uSpeed;
+
+    float n = vnoise(vec2(pos.x*uFreq + t, pos.y*uFreq*0.8 - t*0.6));
+    float thread = sin(pos.x*6.0 + t*2.0) * 0.05 + sin(pos.y*4.0 - t*1.6) * 0.06;
+    float fold = sin(pos.x*1.3 + t*1.1 + uScroll*2.4) * 0.3;
+
+    float z = (n*0.8 + fold + thread) * uAmp * (1.0 - uScroll*0.2);
+    pos.z += z;
+    vElevation = z;
+
+    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    vViewPosition = -mvPosition.xyz;
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`;
+
+const fragmentShader = `
+  uniform vec3 uAmber;
+  uniform vec3 uTerracotta;
+  uniform vec3 uDeep;
+  uniform float uOpacity;
+  varying vec3 vViewPosition;
+  varying float vElevation;
+
+  void main(){
+    vec3 fdx = dFdx(vViewPosition);
+    vec3 fdy = dFdy(vViewPosition);
+    vec3 normal = normalize(cross(fdx, fdy));
+    vec3 viewDir = normalize(vViewPosition);
+    vec3 lightDir = normalize(vec3(-0.4, 0.5, 0.85));
+
+    float diffuse = max(dot(normal, lightDir), 0.0);
+    float rim = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.0);
+    float spec = pow(max(dot(reflect(-lightDir, normal), viewDir), 0.0), 16.0);
+
+    vec3 base = mix(uDeep, uTerracotta, diffuse * 0.7 + 0.15);
+    base = mix(base, uAmber, rim * 0.4 + spec * 0.5);
+    base *= (0.7 + vElevation * 0.5);
+
+    gl_FragColor = vec4(base, uOpacity);
+  }
+`;
+
+function makeLayer(canvasId, { segs, size, freq, amp, speed, opacity, z, colorNear }) {
+  const canvas = document.getElementById(canvasId);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, z);
+
+  const geometry = new THREE.PlaneGeometry(size, size, segs, segs);
+  const uniforms = {
+    uTime: { value: 0 }, uScroll: { value: 0 },
+    uFreq: { value: freq }, uAmp: { value: amp }, uSpeed: { value: speed },
+    uOpacity: { value: opacity },
+    uAmber: { value: new THREE.Color('#e3a857') },
+    uTerracotta: { value: new THREE.Color(colorNear) },
+    uDeep: { value: new THREE.Color('#1b1210') },
+  };
+  const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader, transparent: true, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  return { renderer, scene, camera, mesh, uniforms, resize };
+}
+
+const back = makeLayer('silk-back', { segs: isMobile ? 60 : 100, size: 11, freq: 0.35, amp: 0.9, speed: 0.035, opacity: 0.55, z: 7.6, colorNear: '#8a4a2e' });
+const front = makeLayer('silk-front', { segs: isMobile ? 90 : 170, size: 8, freq: 0.6, amp: 0.7, speed: 0.05, opacity: 0.95, z: 6.0, colorNear: '#c97b4a' });
+
+let visible = true;
+const io = new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0 });
+io.observe(heroEl);
+
+gsap.to({}, {
+  scrollTrigger: {
+    trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true,
+    onUpdate: (self) => {
+      back.uniforms.uScroll.value = self.progress;
+      front.uniforms.uScroll.value = self.progress;
+      front.camera.position.z = 6.0 - self.progress * 1.1;
+    }
+  }
+});
+
+const clock = new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  if (!visible) return;
+  const t = clock.getElapsedTime();
+  back.uniforms.uTime.value = t;
+  front.uniforms.uTime.value = t;
+  back.mesh.rotation.z = Math.sin(t * 0.04) * 0.03;
+  front.mesh.rotation.z = Math.cos(t * 0.05) * 0.035;
+  back.renderer.render(back.scene, back.camera);
+  front.renderer.render(front.scene, front.camera);
+}
+if (reduceMotion) {
+  back.uniforms.uTime.value = 2; front.uniforms.uTime.value = 2;
+  back.renderer.render(back.scene, back.camera);
+  front.renderer.render(front.scene, front.camera);
+} else {
+  animate();
+}
+
+document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const success = document.getElementById('waitlist-success');
+  gsap.to(form, { opacity: 0, duration: 0.4, onComplete: () => {
+    form.style.display = 'none';
+    success.style.display = 'block';
+    gsap.fromTo(success, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 });
+  }});
+});
+</script>
+
+</body>
+</html>

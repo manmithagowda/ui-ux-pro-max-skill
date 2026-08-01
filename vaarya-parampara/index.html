@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaarya Parampara — Homepage Directions</title>
+<style>
+  :root{
+    --bg: #0e0d0c; --ivory:#ece7dd; --stone:#948c7e; --hair: rgba(236,231,221,0.14);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background: var(--bg); color: var(--ivory);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding: 6vh 6vw;
+  }
+  .wrap{ max-width: 1080px; width:100%; }
+  header{ margin-bottom: 3.5rem; }
+  header p.eyebrow{ font-size:0.72rem; letter-spacing:0.24em; text-transform:uppercase; color:#b4915a; margin-bottom:0.9rem; }
+  header h1{ font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight:500; letter-spacing:-0.01em; }
+  header p.sub{ margin-top:0.8rem; color: var(--stone); max-width:46em; line-height:1.6; }
+  .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:1.6rem; }
+  .card{
+    border:1px solid var(--hair); padding: 2rem 1.7rem; text-decoration:none; color:inherit;
+    display:flex; flex-direction:column; gap:0.9rem; transition: border-color .3s, transform .3s;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  }
+  .card:hover{ border-color: rgba(236,231,221,0.4); transform: translateY(-3px); }
+  .card .tag{ font-size:0.66rem; letter-spacing:0.18em; text-transform:uppercase; color:#b4915a; }
+  .card h2{ font-size:1.35rem; font-weight:500; line-height:1.3; }
+  .card .swatches{ display:flex; gap:0.4rem; margin: 0.3rem 0; }
+  .card .swatches span{ width:22px; height:22px; border-radius:50%; border:1px solid rgba(255,255,255,0.15); }
+  .card p{ color: var(--stone); font-size:0.92rem; line-height:1.6; flex:1; }
+  .card .go{ font-size:0.78rem; letter-spacing:0.08em; color: var(--ivory); opacity:0.8; }
+  @media (max-width: 860px){ .grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Vaarya Parampara — Homepage Directions</p>
+    <h1>Three directions, one archive.</h1>
+    <p class="sub">Each variant uses a fresh dark-theme identity, its own type and color system, and a scroll-tied 3D silk hero. Open each in a browser to compare motion, tone, and layout before choosing one.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="./variant-a-editorial-archive.html">
+      <div class="tag">Direction A</div>
+      <h2>Editorial Museum Archive</h2>
+      <div class="swatches">
+        <span style="background:#14120f"></span><span style="background:#ede6d8"></span><span style="background:#b4915a"></span>
+      </div>
+      <p>Near-black charcoal, ivory, and a single antique-brass accent. Cormorant Garamond and Lora set as museum exhibition labeling — numbered pieces, hairline rules, spacious "turning pages" rhythm. The hero reads as silk suspended and lit in a glass case.</p>
+      <div class="go">Open variant A →</div>
+    </a>
+    <a class="card" href="./variant-b-sensory-tactile.html">
+      <div class="tag">Direction B</div>
+      <h2>Sensory &amp; Tactile</h2>
+      <div class="swatches">
+        <span style="background:#1b1210"></span><span style="background:#f4e8da"></span><span style="background:#e3a857"></span>
+      </div>
+      <p>Warm umber and candlelight amber, rounded cards, soft glow blooms. Fraunces and Nunito Sans bring a human warmth. The hero is a close, layered silk with true depth-of-field — crisp foreground folds, blurred warmth behind.</p>
+      <div class="go">Open variant B →</div>
+    </a>
+    <a class="card" href="./variant-c-threshold.html">
+      <div class="tag">Direction C — Original</div>
+      <h2>Threshold (Temple Dusk)</h2>
+      <div class="swatches">
+        <span style="background:#0b0f1a"></span><span style="background:#ede9e0"></span><span style="background:#d4a24c"></span>
+      </div>
+      <p>My own direction: deep indigo dusk and oil-lamp gold, architectural and symmetrical, drawn from the temple motifs Kanjivaram weaving itself borrows from. The hero is a pallu unfurling like a temple curtain, its gold border arriving as you scroll.</p>
+      <div class="go">Open variant C →</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
